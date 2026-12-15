@@ -2633,6 +2633,7 @@ restaurarProgreso();
   var ctx = null, master = null, noiseBuf = null;
   var started = false, playing = false, muted = false;
   var btn = null;
+  var gestureAt = 0, unlocking = false;
 
   function ensure() {
     if (!AC) return false;
@@ -2794,7 +2795,10 @@ restaurarProgreso();
       btn.type = 'button';
       btn.textContent = '🔊 Activar sonido';
       btn.setAttribute('aria-label', 'Activar sonido');
-      btn.addEventListener('click', toggle);
+      btn.addEventListener('click', function () {
+        if (gestureAt && Date.now() - gestureAt < 800) return;
+        toggle();
+      });
       document.body.appendChild(btn);
     }
     return btn;
@@ -2823,6 +2827,9 @@ restaurarProgreso();
       } else {
         showButton();
       }
+      window.setTimeout(function () {
+        if (ctx.state === 'suspended') showButton();
+      }, 1200);
     } else {
       play();
       hideButton();
@@ -2838,6 +2845,27 @@ restaurarProgreso();
     toggle: toggle,
     start: play
   };
+
+  function unlock() {
+    if (muted || unlocking) return;
+    if (!started) {
+      unlocking = true;
+      gestureAt = Date.now();
+      play();
+      window.setTimeout(function () { unlocking = false; }, 1500);
+    }
+    cleanupUnlock();
+  }
+
+  function cleanupUnlock() {
+    document.removeEventListener('pointerdown', unlock, true);
+    document.removeEventListener('keydown', unlock, true);
+    document.removeEventListener('touchstart', unlock, true);
+  }
+
+  document.addEventListener('pointerdown', unlock, true);
+  document.addEventListener('keydown', unlock, true);
+  document.addEventListener('touchstart', unlock, true);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
