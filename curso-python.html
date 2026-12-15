@@ -1909,30 +1909,79 @@ El orden FIFO o el caso vacío no funciona.`,
     explicacion: `Guarda los elementos en una lista, añade con append, quita el primero con pop(0) y devuelve None si la lista está vacía.`
   },
 
-  'avanzado:c09': `
-Iteradores e iterables
+  '17': {
+    solucion: `a = float(input())
+b = float(input())
+op = input()
+if op == '+':
+    print(a + b)
+elif op == '-':
+    print(a - b)
+elif op == '*':
+    print(a * b)
+elif op == '/':
+    print(a / b)
+else:
+    print("Operador no válido")`,
+    fallos: `No has pedido los dos números y el operador con input().
+No has convertido los números a float.
+No has usado if/elif para cada operador o no has mostrado el resultado.`,
+    explicacion: `Pide dos números y el operador, convierte los números a float y usa if/elif para calcular la operación; imprime el resultado. La división entre cero es un caso opcional que puedes controlar.`
+  },
+  '18': {
+    solucion: `nombres = ["ana", "luis", "ana", "eva", "luis"]
+unicos = sorted(set(nombres))
+print(unicos)`,
+    fallos: `No has usado un set para quitar duplicados.
+No has usado sorted() para ordenar.
+No has guardado el resultado en unicos o has impreso la lista original.`,
+    explicacion: `Convierte la lista en un set para eliminar duplicados y usa sorted() para obtener los nombres únicos en orden alfabético; guarda el resultado en unicos e imprímelo.`
+  },
+  '19': {
+    solucion: `def repetir(n):
+    def decorador(func):
+        def envoltura(*args, **kwargs):
+            resultado = None
+            for _ in range(n):
+                resultado = func(*args, **kwargs)
+            return resultado
+        return envoltura
+    return decorador
 
-Un iterable se puede recorrer con for; un iterator implementa __iter__ y __next__.
-next() avanza y StopIteration marca el final.
-`,
-  'avanzado:c10': `
-Decoradores con parámetros
+def saludar():
+    print("Hola")
+    return "ok"
 
-Un decorador con parámetros es una función que devuelve un decorador.
-functools.wraps conserva el nombre y la documentación de la función original.
-`,
-  'avanzado:c11': `
-Tipos y anotaciones
+saludar = repetir(2)(saludar)
+print(saludar())`,
+    fallos: `No has definido el decorador repetir(n) que devuelve un decorador.
+No has usado un bucle para ejecutar la función n veces.
+La función decorada no devuelve su resultado o no se imprime ok.`,
+    explicacion: `repetir(n) devuelve un decorador; la envoltura ejecuta la función original n veces con un bucle, guarda el último resultado y lo devuelve. Se aplica a saludar() y se imprime el resultado ok.`
+  },
+  '20': {
+    solucion: `class Numeros:
+    def __init__(self, n):
+        self.n = n
+        self.current = 1
 
-Las anotaciones de tipos documentan los datos y no cambian la ejecución.
-typing ofrece List, Dict, Optional y otros para escribir firmas claras.
-`,
-  'avanzado:c12': `
-Pruebas unitarias con unittest
+    def __iter__(self):
+        return self
 
-unittest.TestCase agrupa pruebas; assertEqual comprueba resultados.
-unittest.main() ejecuta las pruebas del archivo.
-`,
+    def __next__(self):
+        if self.current > self.n:
+            raise StopIteration
+        valor = self.current
+        self.current += 1
+        return valor
+
+for numero in Numeros(5):
+    print(numero)`,
+    fallos: `No has creado la clase Numeros con __iter__ y __next__.
+No has implementado la iteración o no has recorrido Numeros(5) con un for.
+La salida no es 1, 2, 3, 4 y 5, uno por línea.`,
+    explicacion: `La clase guarda el límite y el último valor; __iter__ devuelve el propio objeto y __next__ devuelve el siguiente número o levanta StopIteration al llegar al límite. El recorrido con for imprime 1..5.`
+  }
 };
 
 
