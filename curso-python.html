@@ -1701,6 +1701,92 @@ with MiRecurso() as r:
 #     print(\"Usando el recurso\")
 # finally:
 #     r.__exit__()  # siempre se ejecuta al fallar o finalizar`,
+  'avanzado:c09': `
+Iteradores e iterables
+
+Un iterable se puede recorrer con for; un iterator implementa __iter__ y __next__.
+next() avanza y StopIteration marca el final.
+
+class Contador:
+    def __init__(self, n):
+        self.n = n
+        self.current = 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current > self.n:
+            raise StopIteration
+        valor = self.current
+        self.current += 1
+        return valor
+
+for numero in Contador(3):
+    print(numero)
+
+it = iter(Contador(2))
+print(next(it))
+print(next(it))
+# next(it) lanzaría StopIteration
+`,
+  'avanzado:c10': `
+Decoradores con parámetros
+
+Un decorador con parámetros es una función que devuelve un decorador.
+functools.wraps conserva el nombre y la documentación de la función original.
+
+import functools
+
+def repetir(n):
+    def decorador(func):
+        @functools.wraps(func)
+        def envoltura(*args, **kwargs):
+            for _ in range(n):
+                resultado = func(*args, **kwargs)
+            return resultado
+        return envoltura
+    return decorador
+
+@repetir(3)
+def saludar():
+    print("Hola")
+
+saludar()
+`,
+  'avanzado:c11': `
+Tipos y anotaciones
+
+Las anotaciones de tipos documentan los datos y no cambian la ejecución.
+typing ofrece List, Dict, Optional y otros para escribir firmas claras.
+
+from typing import List, Dict, Optional
+
+def promedio(numeros: List[float]) -> float:
+    return sum(numeros) / len(numeros)
+
+datos: Dict[str, Optional[int]] = {"a": 1, "b": None}
+print(promedio([1, 2, 3]))
+print(datos)
+`,
+  'avanzado:c12': `
+Pruebas unitarias con unittest
+
+unittest.TestCase agrupa pruebas; assertEqual comprueba resultados.
+unittest.main() ejecuta las pruebas del archivo.
+
+import unittest
+
+def suma(a, b):
+    return a + b
+
+class TestSuma(unittest.TestCase):
+    def test_suma(self):
+        self.assertEqual(suma(2, 3), 5)
+
+if __name__ == "__main__":
+    unittest.main()
+`,
 }
 
 
